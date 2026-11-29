@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+- GitHub Actions updated (checkout v7, setup-python v7, setup-terraform v4, configure-aws-credentials v6).
+- Monthly Dependabot version-update pull requests turned off; dependencies stay pinned and security alerts stay on.
+
 ## 1.0.0 (2026-11-27)
 
 ### Added

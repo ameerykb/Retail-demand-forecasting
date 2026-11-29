@@ -36,7 +36,7 @@ Forecasts daily sales for **1,115 Rossmann drugstores, up to 42 days ahead**, wi
 - **Uncertainty:** every forecast comes with an **80% range** from quantile models, **conformally calibrated**: coverage in the backtest went from 69.9% to **81.6%**.
 - **Explainability:** SHAP shows **promotions** and the store's recent sales level drive the forecast most.
 - **Production:** FastAPI + Pydantic, Docker, **AWS Lambda + API Gateway + S3**, infrastructure in **Terraform**, JSON request logs in CloudWatch.
-- **Quality:** 48 tests (including a train/serve consistency test), CI that also runs the Lambda image in AWS's emulator and validates Terraform, pinned dependencies, Dependabot.
+- **Quality:** 48 tests (including a train/serve consistency test), CI that also runs the Lambda image in AWS's emulator and validates Terraform, pinned dependencies, Dependabot security alerts.
 
 | 🏪 Stores | 📅 Horizon | 📉 Error vs best baseline | 🎯 Interval | ✅ Tests |
 |:---:|:---:|:---:|:---:|:---:|
@@ -211,7 +211,7 @@ flowchart LR
 - **Validated API:** Pydantic schemas reject bad input; unknown stores return 404; out-of-range or duplicate dates, bad flags and empty lists return 422.
 - **Train/serve consistency test:** the API must return the same numbers as the offline pipeline.
 - **Serverless deployment:** Lambda container image behind API Gateway, model in versioned S3 (roll back a bad model), throttling, budget alerts, JSON request logs, all in Terraform.
-- **Reproducible:** pinned dependencies, one config file (`src/config.py`), Dependabot updates, pre-commit hooks.
+- **Reproducible:** pinned dependencies, one config file (`src/config.py`), Dependabot security alerts, pre-commit hooks.
 
 ## 🧰 Technology stack
 
@@ -224,7 +224,7 @@ flowchart LR
 | API | FastAPI, Pydantic, Uvicorn, Mangum |
 | Demo | Streamlit, Altair |
 | Cloud | AWS Lambda (container image), API Gateway HTTP API, S3, ECR, CloudWatch, IAM, AWS Budgets |
-| Infrastructure & CI | Terraform, Docker, GitHub Actions, Dependabot |
+| Infrastructure & CI | Terraform, Docker, GitHub Actions, Dependabot security alerts |
 | Quality | pytest, Ruff, pre-commit |
 
 ## 🔌 API
@@ -282,7 +282,7 @@ Retail-demand-forecasting/
 ├── docs/                       # deployment and hosting guides
 ├── Dockerfile                  # API container for Docker Compose / any host
 ├── Dockerfile.lambda           # API container for AWS Lambda
-└── .github/                    # CI, deploy workflow, Dependabot
+└── .github/                    # CI and deploy workflows
 ```
 
 ## ⚡ Getting started
